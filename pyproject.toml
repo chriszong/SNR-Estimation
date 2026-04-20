@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "snr-estimation"
+version = "0.1.0"
+description = "Fast no-reference speech SNR estimation for binning and routing"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "numpy>=1.23",
+  "soundfile>=0.12",
+]
+
+[project.scripts]
+snr-estimate = "snr_estimation.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
